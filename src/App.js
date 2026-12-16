@@ -16,7 +16,9 @@ import PaymentRequestForm from "./PaymentRequestForm";
 
 const TOAST_AUTO_HIDE_MS = 6000;
 
-const isVisualforceOrigin = (origin) => origin.includes("sandbox.vf.force.com");
+const isSalesforceIframeOrigin = (origin) =>
+  origin.includes("sandbox.vf.force.com") ||
+  origin.includes("sandbox.lightning.force.com");
 
 const CUSTOMER_MESSAGE_TYPES = new Set([2, "2", "CUSTOMER_SELECTED"]);
 
@@ -94,14 +96,14 @@ function App() {
 
   useEffect(() => {
     const handleMessage = (event) => {
-      const fromVisualforce = isVisualforceOrigin(event.origin);
+      const fromSalesforceIframe = isSalesforceIframeOrigin(event.origin);
 
-      if (!fromVisualforce) return;
+      if (!fromSalesforceIframe) return;
 
       const data = event.data;
 
       if (data === null) {
-        if (fromVisualforce) {
+        if (fromSalesforceIframe) {
           setSfData(null);
         }
         return;

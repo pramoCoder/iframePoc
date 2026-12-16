@@ -6,12 +6,11 @@ const selectCustomer = (partyId) => {
   act(() => {
     window.dispatchEvent(
       new MessageEvent("message", {
-        origin: "https://racv--iagiqa--c.sandbox.vf.force.com",
+        origin: "https://racv--iagiqa.sandbox.lightning.force.com",
         data: {
-          gwMessageType: "CUSTOMER_SELECTED",
+          gwMessageType: 2,
           gwMessageId: "m-1",
-          Name: "Alex Customer",
-          gwPayload: { partyId },
+          gwPayload: { partyId, name: "Alex Customer" },
         },
       })
     );
